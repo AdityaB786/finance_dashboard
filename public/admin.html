@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <div class="card">
+        <p id="authInfo"></p>
+        <button id="logoutBtn">Logout</button>
+        <a href="/home.html">Open User Home</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Create User</h2>
+          <input id="userName" placeholder="name" />
+          <input id="userEmail" placeholder="email" />
+          <input id="userPassword" type="password" placeholder="password" />
+          <select id="userRole">
+            <option value="viewer">viewer</option>
+            <option value="analyst">analyst</option>
+            <option value="admin">admin</option>
+          </select>
+          <select id="userStatus">
+            <option value="active">active</option>
+            <option value="inactive">inactive</option>
+          </select>
+          <button id="createUserBtn">Create User</button>
+          <button id="loadUsersBtn">Load Users</button>
+          <pre id="usersBox"></pre>
+        </div>
+
+        <div class="card">
+          <h2>All Records</h2>
+          <input id="recordUserId" placeholder="filter by userId (optional)" />
+          <div class="row">
+            <input id="search" placeholder="search note/category" />
+            <input id="page" type="number" value="1" min="1" />
+            <button id="loadRecordsBtn">Load</button>
+          </div>
+          <label class="small"><input id="includeDeleted" type="checkbox" /> include deleted</label>
+          <p id="pageInfo" class="small"></p>
+          <div id="recordsBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Summary</h2>
+        <button id="loadSummaryBtn">Load Summary</button>
+        <pre id="summaryBox"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Response</h2>
+        <pre id="output"></pre>
+      </div>
+    </div>
+    <script src="/auth.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>
